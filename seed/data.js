@@ -1,0 +1,68 @@
+const products = [
+  {
+    name: "Canvas Weekender Bag",
+    price: 89.0,
+    description: "A durable waxed-canvas travel bag with leather trim and a padded strap.",
+    category: "bags",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
+    stock: 24,
+  },
+  {
+    name: "Ceramic Pour-Over Set",
+    price: 42.5,
+    description: "A hand-glazed ceramic dripper and carafe for slow, deliberate coffee.",
+    category: "kitchen",
+    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600",
+    stock: 40,
+  },
+  {
+    name: "Merino Wool Beanie",
+    price: 28.0,
+    description: "A close-knit merino beanie, warm without the bulk, in a low-key charcoal.",
+    category: "apparel",
+    image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600",
+    stock: 60,
+  },
+  {
+    name: "Oak Desk Organizer",
+    price: 54.0,
+    description: "Solid oak tray with dedicated slots for pens, cards, and loose change.",
+    category: "office",
+    image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600",
+    stock: 15,
+  },
+  {
+    name: "Enamel Camp Mug",
+    price: 16.0,
+    description: "A chip-resistant enamel mug built for trailheads and back porches alike.",
+    category: "kitchen",
+    image: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600",
+    stock: 80,
+  },
+  {
+    name: "Recycled Wool Throw",
+    price: 76.0,
+    description: "A heavyweight throw blanket woven from recycled wool fibers.",
+    category: "home",
+    image: "https://images.unsplash.com/photo-1580301762395-83f8c3cb9dfb?w=600",
+    stock: 20,
+  },
+  {
+    name: "Leather Card Wallet",
+    price: 38.0,
+    description: "A slim vegetable-tanned leather wallet that ages into its own patina.",
+    category: "accessories",
+    image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600",
+    stock: 50,
+  },
+  {
+    name: "Stainless Pour Kettle",
+    price: 64.0,
+    description: "A gooseneck kettle built for precise, even pours over coffee grounds.",
+    category: "kitchen",
+    image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",
+    stock: 18,
+  },
+];
+
+module.exports = products;

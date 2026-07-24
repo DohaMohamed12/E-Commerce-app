@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Field Depot — Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark">FD</span>
+      <div class="brand__text">
+        <span class="brand__name">Field Depot</span>
+        <span class="brand__tag">stock &amp; dispatch demo</span>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Primary">
+      <button class="tab is-active" data-view="catalog">Catalog</button>
+      <button class="tab" data-view="crate">Crate <span class="tab__count" id="crate-count">0</span></button>
+      <button class="tab" data-view="intake">Intake</button>
+    </nav>
+
+    <div class="status" id="api-status">
+      <span class="status__dot" id="api-dot"></span>
+      <span id="api-label">checking API…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- CATALOG VIEW -->
+  <section class="view is-active" id="view-catalog">
+    <div class="manifest-head">
+      <div>
+        <p class="eyebrow">Shipment Manifest</p>
+        <h1 class="headline">Everything currently on the shelf.</h1>
+        <p class="lede">Pulled live from <code>GET /api/products</code>. Add pieces to your crate, then check out through the crate view.</p>
+      </div>
+      <div class="filter-row">
+        <label for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="">All</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid" aria-live="polite"></div>
+    <p class="empty-state" id="catalog-empty" hidden>Nothing on the shelf yet. Add stock from the Intake tab.</p>
+  </section>
+
+  <!-- CRATE VIEW -->
+  <section class="view" id="view-crate">
+    <div class="manifest-head">
+      <div>
+        <p class="eyebrow">Packing Slip</p>
+        <h1 class="headline">Crate No. <span id="cart-id-label">—</span></h1>
+        <p class="lede">Backed by <code>POST /api/carts</code> and <code>POST /api/carts/:id/items</code>. This crate persists in your browser between visits.</p>
+      </div>
+      <button class="btn btn--ghost" id="new-crate-btn" type="button">Start a new crate</button>
+    </div>
+
+    <div class="slip" id="crate-list"></div>
+    <p class="empty-state" id="crate-empty" hidden>Your crate is empty. Head to the Catalog to add something.</p>
+
+    <div class="slip-total" id="crate-total-row" hidden>
+      <span>Subtotal</span>
+      <span id="crate-total">$0.00</span>
+    </div>
+  </section>
+
+  <!-- INTAKE (ADMIN) VIEW -->
+  <section class="view" id="view-intake">
+    <div class="manifest-head">
+      <div>
+        <p class="eyebrow">Receiving Desk</p>
+        <h1 class="headline">Log new inventory.</h1>
+        <p class="lede">Submits to <code>POST /api/products</code>. Fields mirror the Product schema exactly, so invalid entries are rejected before they reach the database.</p>
+      </div>
+    </div>
+
+    <form class="intake-form" id="intake-form">
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" required maxlength="120" placeholder="Canvas Weekender Bag" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-price">Price (USD)</label>
+          <input id="f-price" name="price" type="number" min="0" step="0.01" required placeholder="89.00" />
+        </div>
+        <div class="field">
+          <label for="f-stock">Stock count</label>
+          <input id="f-stock" name="stock" type="number" min="0" step="1" placeholder="24" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-category">Category</label>
+          <input id="f-category" name="category" type="text" required placeholder="bags" />
+        </div>
+        <div class="field">
+          <label for="f-image">Image URL</label>
+          <input id="f-image" name="image" type="url" placeholder="https://…" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-description">Description</label>
+        <textarea id="f-description" name="description" rows="3" required maxlength="1000" placeholder="A durable waxed-canvas travel bag…"></textarea>
+      </div>
+
+      <div class="intake-actions">
+        <button class="btn btn--primary" type="submit">Log to catalog</button>
+        <span class="intake-msg" id="intake-msg" role="status"></span>
+      </div>
+    </form>
+
+    <div class="manage-list">
+      <p class="eyebrow">Manage existing stock</p>
+      <div id="manage-list-body"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+<script src="app.js"></script>
+</body>
+</html>
